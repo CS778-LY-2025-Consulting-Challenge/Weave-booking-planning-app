@@ -1,19 +1,16 @@
-import { initializeApp, getApps, getApp, cert } from 'firebase-admin/app';
+import { applicationDefault, initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getDatabase } from 'firebase-admin/database';
 
 const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
     ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
-    : require('@/lib/serviceAccountKey.json');
+    : undefined;
 
 if (!getApps().length) {
-    console.log('[FirebaseAdmin] Initializing with project:', serviceAccount.project_id);
     initializeApp({
-        credential: cert(serviceAccount),
+        credential: serviceAccount ? cert(serviceAccount) : applicationDefault(),
         databaseURL: 'https://weave-travel-default-rtdb.asia-southeast1.firebasedatabase.app'
     });
-} else {
-    console.log('[FirebaseAdmin] Already initialized');
 }
 
 const adminDb = getFirestore();

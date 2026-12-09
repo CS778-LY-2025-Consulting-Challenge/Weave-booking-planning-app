@@ -257,15 +257,15 @@ export default function Guides() {
 
   return (
     <div className="min-h-screen bg-linear-to-b from-gray-50 to-white">
-      {/* Hero Section - Centered Container with S3 Video Background */}
+      {/* Hero Section - Centered Container with Cloudinary Video Background */}
       <section className="flex min-h-screen items-center justify-center px-4 pt-29 pb-10 sm:px-6 lg:px-12">
         <div className="mx-auto w-full max-w-7xl">
           {/* Premium Hero Container - Clean rounded design */}
           <div className="relative h-175 overflow-hidden rounded-3xl sm:h-187.5 lg:h-200">
-            {/* S3 Video Background - Full Container */}
+            {/* Cloudinary Video Background - Full Container */}
             <video
               className="absolute top-1/2 left-1/2 h-full w-full object-cover -translate-x-1/2 -translate-y-1/2"
-              src="https://d30mgvfwc9sz4j.cloudfront.net/hero-videos/guides-hero.mp4"
+              src="https://res.cloudinary.com/djim7tegn/video/upload/v1796824659/guide-hero.mp4"
               autoPlay
               muted
               loop

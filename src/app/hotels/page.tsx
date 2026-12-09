@@ -210,10 +210,10 @@ export default function HotelBooking() {
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <div className="relative h-screen overflow-hidden">
-        {/* S3 Video Background */}
+        {/* Cloudinary Video Background */}
         <video
           className="absolute top-1/2 left-1/2 h-full w-full object-cover -translate-x-1/2 -translate-y-1/2"
-          src="https://d30mgvfwc9sz4j.cloudfront.net/hero-videos/hotels-hero.mp4"
+          src="https://res.cloudinary.com/djim7tegn/video/upload/v1796823368/hotel-hero.mp4"
           autoPlay
           muted
           loop
