@@ -630,10 +630,10 @@ export default function FlightBooking() {
     <div className="relative min-h-screen">
       {/* Full-Screen Hero Video Section - Covers entire viewport including navbar area */}
       <div className="relative h-screen w-full overflow-hidden">
-        {/* S3 Video Background */}
+        {/* Cloudinary Video Background */}
         <video
           className="absolute top-1/2 left-1/2 h-full w-full object-cover -translate-x-1/2 -translate-y-1/2"
-          src="https://d30mgvfwc9sz4j.cloudfront.net/hero-videos/flights-hero.mp4"
+          src="https://res.cloudinary.com/djim7tegn/video/upload/v1796822848/flight-hero.mp4"
           autoPlay
           muted
           loop

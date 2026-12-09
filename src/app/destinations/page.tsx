@@ -80,7 +80,7 @@ export default function TrendingDestinations() {
         {/* S3 Video Background */}
         <video
           className="absolute top-1/2 left-1/2 h-full w-full object-cover -translate-x-1/2 -translate-y-1/2"
-          src="https://d30mgvfwc9sz4j.cloudfront.net/hero-videos/destinations-hero.mp4"
+          src="https://res.cloudinary.com/djim7tegn/video/upload/v1796823952/destinations-hero.mp4"
           autoPlay
           muted
           loop
