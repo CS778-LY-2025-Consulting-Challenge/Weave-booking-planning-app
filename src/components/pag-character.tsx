@@ -1,7 +1,6 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { PAGInit } from 'libpag';
 import { useEffect, useRef, useState } from 'react';
 import { Character } from './character';
 import { useInfiniteRunner } from './infinite-runner';
@@ -17,6 +16,7 @@ export function PagCharacter() {
 
     async function initPAG() {
       try {
+        const { PAGInit } = await import('libpag');
         const PAG = await PAGInit();
         if (!mounted || !canvasRef.current) return;
 

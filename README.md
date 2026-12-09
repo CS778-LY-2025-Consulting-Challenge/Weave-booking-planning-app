@@ -76,30 +76,35 @@ public/
 
 Prerequisites:
 
-- Node.js ≥ 18.18 (LTS recommended)
+- Node.js ≥ 20.19 (LTS recommended)
 - npm (or pnpm/yarn)
 
-Install dependencies and run the dev server:
+Configure local environment and start the dev server. The app uses Supabase
+PostgreSQL through Prisma. Set `DATABASE_URL` to the Supabase transaction
+pooler URL (port 6543) and `DIRECT_URL` to the session pooler URL (port 5432)
+in `.env`. Keep any existing Clerk values in that file.
 
 ```bash
-npm install
+# PowerShell
+npm ci
+npx prisma migrate deploy
+npx tsx scripts/import-sqlite-export.ts backups\sqlite-export-before-postgres-20261209.json
 npm run dev
 ```
 
-Build for production:
+Set `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` in `.env` to
+keys from your Clerk application before starting. The checked-in example uses
+placeholders. The import command restores records exported from the former
+local SQLite database; keep that backup private and do not commit it. The app
+also uses Firebase for some features, which needs `FIREBASE_SERVICE_ACCOUNT`
+or Application Default Credentials when those features are used. AWS media
+uploads similarly need the S3 settings documented in `.env.example`.
+
+Build and run for production:
 
 ```bash
 npm run build
-```
-
-Start a production server (if no `start` script exists, use `next start`):
-
-```bash
-# Option A: add a script "start": "next start" then
-# npm run start
-
-# Option B: run directly
-npx next start -p 3000
+npm run start
 ```
 
 ## Key Routes
@@ -126,20 +131,25 @@ From `package.json`:
 - `dev`: Run the Next.js development server
 - `build`: Create an optimized production build
 
-Tip: You can add `start`: `next start` for production runtime.
+Use `npm run start` to launch a production build locally.
 
 ## Environment Variables
 
-No environment variables are required to run the demo. If you add external services (e.g., real flight search, auth, vector stores), place variables in `.env.local` and access via `process.env.NEXT_PUBLIC_*` or `process.env.*` on the server side.
+The app requires Clerk keys to render and authenticate users. Set secrets in
+`.env` locally and in your hosting provider's environment settings for
+deployment. Do not commit `.env` or service-account credentials.
 
 ## Deployment
 
-Vercel is recommended:
-
-1. Push the repo to GitHub.
-2. Import into Vercel and select the Next.js framework preset.
-3. Configure any environment variables if you add integrations.
-4. Deploy. Vercel will build using `npm run build`.
+1. Create a Supabase PostgreSQL project and set `DATABASE_URL` and `DIRECT_URL`
+   in the local environment and Vercel project settings.
+2. Run `npx prisma migrate deploy` against the new database, then restore the
+   local SQLite export with the import command in Getting Started.
+3. Push the project to GitHub and import it into Vercel with the Next.js preset.
+4. Configure the production Clerk keys and any Firebase or S3 credentials needed
+   by enabled features. Do not upload `.env` or the local database export.
+5. Deploy with Vercel. Run Prisma migrations against PostgreSQL before deploying
+   schema changes. Supabase Free projects can pause after inactivity.
 
 ## Screenshots
 
